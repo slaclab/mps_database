@@ -23,6 +23,7 @@ class ExportCentralNode():
     dests = self.s.query(models.BeamDestination).all()
     for cn in cns:
       st_name = '{0}.db'.format(cn.get_ioc_name())
+      cn_name = '{0}.cmd'.format(cn.get_ioc_name())
       for g in cn.groups:
         for ln in g.link_nodes:
           input_disp_filename = '{0}inputs/ln_{1}_inputs.json'.format(disp_dest,ln.lnid)
@@ -33,8 +34,10 @@ class ExportCentralNode():
                       "ID":"{0}".format(app.id),
                       "TYPE":app.type.name,
                       "LOCA":app.get_location(),
-                      "ATTR":app.get_attribute()}
+                      "ATTR":app.get_attribute(),
+                      "CN":app.get_central_node().get_cn_prefix()}
             self.t.write_template(st_dest,filename=st_name,template='cn_app_timeout.template',macros=macros,type='central_node')
+            self.t.write_template(st_dest,filename=cn_name,template='app_enable.template',macros=macros,type='central_node')
             for ch in app.channels:
               for m in ch.get_channel_properties():
                 if m["IN_CN"]:

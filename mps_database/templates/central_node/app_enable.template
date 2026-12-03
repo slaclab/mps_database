@@ -1,0 +1,1 @@
+dbLoadRecords("${TOP}/db/cn_app_timeout.db","P=$(P),LOCA=$(LOCA),APP=$(APP),ID=$(ID),TYPE=$(TYPE),ATTR=$(ATTR),CN=$(CN)")

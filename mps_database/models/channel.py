@@ -76,6 +76,7 @@ class Channel(Base):
     macros["IN_CN"] = self.has_fault(state)
     macros["NAME"] = self.name
     macros["AREA"] = self.get_area()
+    macros["LNID"] = "{0}".format(self.card.get_link_node().lnid)
     return macros
 
   def is_fast_eval(self):
