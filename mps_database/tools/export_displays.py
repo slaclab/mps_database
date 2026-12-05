@@ -61,6 +61,15 @@ class ExportDisplays():
         app_macros = []
         for ch in props[key]["card"].channels:
           c_props = ch.get_channel_properties()
+          macros = {}
+          macros['P'] = props[key]["p"]
+          macros['CH'] = c_props[0]["CH"]
+          macros['DEVICE_NAME'] = c_props[0]["NAME"]
+          macros['PV_PREFIX'] = c_props[0]["NAME"]
+          macros['VIS'] = c_props[0]["VIS"]
+          macros['DEVICE_THR'] = c_props[0]["NAME"]
+          macros['FILE'] = c_props[0]["FILE"]
+          app_macros.append(macros)
           for cp in c_props:
             macros = {}
             macros['CRATE'] = cp["CRATE"]
@@ -70,15 +79,6 @@ class ExportDisplays():
             macros['DEVICE_BYP'] = cp["DEVICE_BYP"]
             macros['APPID'] = cp["APPID"]
             disp_macros.append(macros)
-            macros = {}
-            macros['P'] = props[key]["p"]
-            macros['CH'] = cp["CH"]
-            macros['DEVICE_NAME'] = cp["NAME"]
-            macros['PV_PREFIX'] = cp["NAME"]
-            macros['VIS'] = '{0}'.format(1)
-            macros['DEVICE_THR'] = cp["NAME"]
-            macros['FILE'] = ""
-            app_macros.append(macros)
         self.t.write_json_file(app_filename,app_macros)
     self.t.write_json_file(filename,disp_macros)
 

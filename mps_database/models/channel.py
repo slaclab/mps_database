@@ -77,6 +77,8 @@ class Channel(Base):
     macros["NAME"] = self.name
     macros["AREA"] = self.get_area()
     macros["LNID"] = "{0}".format(self.card.get_link_node().lnid)
+    macros["FILE"] = self.get_file()
+    macros["VIS"] = self.get_vis()
     return macros
 
   def is_fast_eval(self):
@@ -137,6 +139,16 @@ class DigitalChannel(Channel):
 
   def has_fault(self,state=None):
     return True
+
+  def get_file(self):
+    return None
+
+  def get_vis(self):
+    if self.number < 32:
+      return False
+    else:
+      return True
+
 
   
 class AnalogChannel(Channel):
@@ -222,6 +234,24 @@ class AnalogChannel(Channel):
       for s in states:
         ss.append(s)
       return ss
+
+  def get_file(self):
+    file = 'mps_lblm_thresholds.ui'
+    if self.name.split(':')[0] in ['BPMS']:
+      file = 'mps_bpm_thresholds.ui'
+    if self.name.split(':')[0] in ['KICK']:
+      file = 'mps_magnet_thresholds.ui'
+    if self.name.split(':')[0] in ['BEND']:
+      file = 'mps_magnet_thresholds.ui'
+    if self.name.split(':')[0] in ['CBLM']:
+      file = 'mps_cblm_thresholds.ui'
+    return file
+
+  def get_vis(self):
+    if self.wf_only:
+      return False
+    else:
+      return True
 
 
 
