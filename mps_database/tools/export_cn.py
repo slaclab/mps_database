@@ -26,8 +26,6 @@ class ExportCentralNode():
       cn_name = '{0}.cmd'.format(cn.get_ioc_name())
       for g in cn.groups:
         for ln in g.link_nodes:
-          input_disp_filename = '{0}inputs/ln_{1}_inputs.json'.format(disp_dest,ln.lnid)
-          input_disp_macros = []
           for app in ln.get_app_cards():
             macros = {"P":app.get_mps_prefix(),
                       "APP":"{0}".format(app.number),
@@ -44,14 +42,6 @@ class ExportCentralNode():
                   del(m["IN_CN"])
                   self.t.write_template(st_dest,filename=st_name,template='cn_bypass.template',macros=m,type='central_node')
                   self.t.write_template(st_dest,filename=st_name,template='cn_channel.template',macros=m,type='central_node')
-                  macros = { "CRATE":m["CRATE"],
-                             "SLOT":m["SLOT"],
-                             "DEVICE":m["DEVICE"],
-                             "CHANNEL":m["CHANNEL"],
-                             "DEVICE_BYP":m["DEVICE_BYP"],
-                             "APPID":m["APPID"] }
-                  input_disp_macros.append(macros)
-          self.t.write_json_file(input_disp_filename,input_disp_macros)
       for ic in cn.ignore_conditions:
         macros = ic.get_condition_properties()
         self.t.write_template(st_dest,filename=st_name,template='cn_condition.template',macros=macros,type='central_node')
