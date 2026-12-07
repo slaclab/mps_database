@@ -40,6 +40,8 @@ class ExportCentralNode():
               for m in ch.get_channel_properties():
                 if m["IN_CN"]:
                   del(m["IN_CN"])
+                  del(m["FILE"])
+                  del(m["VIS"])
                   self.t.write_template(st_dest,filename=st_name,template='cn_bypass.template',macros=m,type='central_node')
                   self.t.write_template(st_dest,filename=st_name,template='cn_channel.template',macros=m,type='central_node')
       for ic in cn.ignore_conditions:
