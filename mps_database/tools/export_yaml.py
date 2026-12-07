@@ -23,7 +23,7 @@ class ExportYaml():
     for cn in self.s.query(models.CentralNode).all():
       if self.v:
         print("  INFO: Working on CN{0}".format(cn.id))
-      yaml_fn = '{0}/mps_config-cn{1}-{2}.yaml'.format(self.path,cn.id,self.ver)
+      yaml_fn = '{0}/mps_config-cn{1}.yaml'.format(self.path,cn.id)
       cmd = "whoami"
       process = subprocess.Popen(cmd.split(), stdout=subprocess.PIPE)
       user_name, error = process.communicate()
